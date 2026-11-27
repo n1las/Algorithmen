@@ -27,7 +27,7 @@ public class LinearTimeMedian {
         // Schritt 0: Basisfall - Wenn das Array klein ist (< 50), direkt sortieren!
         if (n < 50) {
             int[] copy = S.clone();
-            Arrays.sort(copy);
+            Arrays.sort(copy); // Java nutzt heir Insertion Sort
             return copy[k - 1]; // k - 1 wegen 0-basierter Array-Indizierung in Java
         }
 
