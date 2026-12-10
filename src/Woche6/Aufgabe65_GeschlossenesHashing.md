@@ -93,4 +93,8 @@ Sondierungsfolge: $h_i(x) = (h(x) + i^2) \bmod 10$ für $i = 0, 1, 2, \dots$
    - $0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 \equiv 4$, $3^2 \equiv 9$, $4^2 \equiv 6$, $5^2 \equiv 5 \pmod{10}$ (danach wiederholt es sich symmetrisch).
 2. Addiert man diese Werte zu $h(1920) = 9$, erreicht die Sondierung **nur** die Indizes $\{9, 0, 3, 8, 5, 4\}$.
 3. Alle diese 6 Plätze sind bereits belegt, während die freien Indizes `2` und `6` **niemals besucht** werden – die Sondierung läuft in einen Endloszyklus.
-4. **Lernpunkt:** Beim quadratischen Sondieren ist nur dann garantiert, dass bei ausreichend freiem Platz ein freies Feld gefunden wird, wenn die Tabellengröße $N$ eine **Primzahl** ist (und der Füllgrad $\le 50\,\%$ bleibt, bzw. bei alternierendem Vorzeichen $\pm i^2$ eine Primzahl der Form $4k + 3$). Hier ist $N = 10$ **keine Primzahl**.
+4. **Lernpunkt (Warum Primzahlen?):**
+   - Zwei Schritte $a$ und $b$ landen auf demselben Platz, wenn $b^2 - a^2 = (b - a)(b + a)$ durch $N$ teilbar ist.
+   - Ist $N = p$ eine **Primzahl**, lässt sie sich nicht in zwei kleinere Faktoren zerlegen. Für $0 \le a < b \le \frac{p-1}{2}$ sind $(b-a)$ und $(b+a)$ kleiner als $p$, sodass es keine frühen Wiederholungen gibt: Es werden garantiert $\frac{p+1}{2}$ verschiedene Plätze (über die Hälfte der Tabelle) besucht. Solange der Füllgrad **$\le 50\,\%$** bleibt, findet man daher sicher einen freien Platz.
+   - Bei **zusammengesetzten Zahlen** kann sich $N$ auf die beiden Faktoren aufteilen (z. B. bei $N = 8$: $(3-1)(3+1) = 2 \cdot 4 = 8$), wodurch deutlich weniger als die Hälfte der Tabelle erreicht wird.
+   - Möchte man **100 % der Plätze** erreichen, sondiert man abwechselnd mit $\pm i^2$ (`+0, +1, -1, +4, -4, ...`) bei einer Primzahl der Form $4k + 3$ (z. B. $7, 11, 19$). Hier ist $N = 10$ keine Primzahl und die Tabelle zudem zu $80\,\%$ gefüllt.

@@ -29,7 +29,7 @@ public class QueueArray<T> {
         if (kapazitaet <= 0) {
             throw new IllegalArgumentException("Kapazität muss größer als 0 sein.");
         }
-        this.daten = new Object[kapazitaet];
+        this.daten = new Object[kapazitaet]; // object damit man beliebigen Datentyp speichern kann
         this.head = 0;
         this.tail = 0;
         this.anzahl = 0;

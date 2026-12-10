@@ -1,5 +1,6 @@
 package Woche6;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -7,7 +8,7 @@ import java.util.List;
  * Aufgabe 6.4: Offenes Hashing (Separate Chaining) für Strings.
  *
  * Idee:
- * - Die Hashtabelle ist ein Array der Größe 8.
+ * - Die Hashtabelle hat 8 Plätze (Buckets).
  * - Jeder Eintrag (Bucket) ist eine Liste, damit bei einer Kollision
  *   mehrere Elemente am selben Index gespeichert werden können.
  * - Hashfunktion: f(s) = (AnzahlVokale(s) + AnzahlZeichen(s)) mod 8
@@ -15,13 +16,12 @@ import java.util.List;
 public class Aufgabe64_OffenesHashing {
 
     private static final int GROESSE = 8;
-    private final List<String>[] tabelle;
+    private final List<List<String>> tabelle;
 
-    @SuppressWarnings("unchecked")
     public Aufgabe64_OffenesHashing() {
-        tabelle = new LinkedList[GROESSE];
+        tabelle = new ArrayList<>(GROESSE);
         for (int i = 0; i < GROESSE; i++) {
-            tabelle[i] = new LinkedList<>();
+            tabelle.add(new LinkedList<>());
         }
     }
 
@@ -54,8 +54,9 @@ public class Aufgabe64_OffenesHashing {
      */
     public void einfuegen(String element) {
         int index = hash(element);
-        boolean kollision = !tabelle[index].isEmpty();
-        tabelle[index].add(element);
+        List<String> bucket = tabelle.get(index);
+        boolean kollision = !bucket.isEmpty();
+        bucket.add(element);
 
         System.out.printf("%-10s -> Vokale: %d, Zeichen: %d, Hash: %d%s%n",
                 element, anzahlVokale(element), element.length(), index,
@@ -68,8 +69,9 @@ public class Aufgabe64_OffenesHashing {
     public void ausgeben() {
         System.out.println("\n=== Hashtabelle (Offenes Hashing) ===");
         for (int i = 0; i < GROESSE; i++) {
+            List<String> bucket = tabelle.get(i);
             System.out.printf("Index %d: %s%n", i,
-                    tabelle[i].isEmpty() ? "(leer)" : String.join(" -> ", tabelle[i]));
+                    bucket.isEmpty() ? "(leer)" : String.join(" -> ", bucket));
         }
     }
 

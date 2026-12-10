@@ -49,10 +49,19 @@ public class Aufgabe65_GeschlossenesHashing {
 
     /**
      * Fügt alle Schlüssel mit quadratischem Sondieren ein: h_i(x) = (h(x) + i^2) mod N.
+     *
+     * Hinweis zu Primzahlen:
+     * Zwei Schritte a und b kollidieren, wenn (b - a)(b + a) durch N teilbar ist.
+     * - Ist N = p eine Primzahl, lässt sie sich nicht in zwei kleinere Faktoren zerlegen:
+     *   Die ersten (p + 1) / 2 Schritte treffen garantiert verschiedene Plätze -> bei
+     *   Füllgrad <= 50 % wird sicher ein freier Platz gefunden.
+     * - Ist N keine Primzahl, kann N sich auf (b - a) und (b + a) aufteilen, sodass früh
+     *   Wiederholungen entstehen (hier mit N = 10 und 80 % Füllgrad bleibt 1920 stecken).
+     * - Für 100 % Abdeckung bräuchte man abwechselnd +/- i^2 und eine Primzahl p = 4k + 3.
      */
     public static void testeQuadratischesSondieren(int[] schluessel) {
         System.out.println("\n=== Quadratisches Sondieren: h_i(x) = (h(x) + i^2) mod 10 ===");
-        Integer[] tabelle = new Integer[N];
+        Integer[] tabelle = new Integer[N]; // Integer damit wir nach null checken können
 
         for (int x : schluessel) {
             int start = hash(x);
